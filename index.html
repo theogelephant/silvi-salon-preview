@@ -80,6 +80,39 @@
   .st-red{background:linear-gradient(160deg,#B3232E,#8E1B25);color:#FBEEDD}
   .st-caramel{background:linear-gradient(160deg,#C97B3D,#A85F27);color:#FBF0DF}
   .sign-card{background:#fff;border-radius:22px;border:1px solid var(--line);height:380px;display:flex;align-items:center;justify-content:center;padding:26px}
+
+  .lab-box{max-width:540px;margin:34px auto 0;text-align:center}
+  .lab-stage{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--gold);box-shadow:0 24px 44px -24px rgba(46,38,34,.4)}
+  .lab-stage canvas{width:100%;aspect-ratio:1/1;display:block}
+  .lab-stage img.fallback{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+  .lab-name{font-family:'DM Serif Display',serif;font-size:27px;margin-top:18px}
+  .swatches{display:flex;gap:14px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+  .swatch{border:2px solid transparent;background:none;cursor:pointer;text-align:center;font:inherit;padding:6px 4px;border-radius:16px}
+  .swatch .dot{display:block;width:44px;height:44px;border-radius:50%;margin:0 auto 6px;border:1px solid rgba(46,38,34,.18);box-shadow:inset 0 -6px 10px rgba(0,0,0,.15), inset 0 5px 7px rgba(255,255,255,.4)}
+  .swatch small{display:block;font-size:11.5px;font-weight:600;letter-spacing:.04em;color:var(--soft);max-width:76px}
+  .swatch.on{border-color:var(--gold);background:#fff}
+  .swatch.on small{color:var(--ink)}
+
+  .slot-machine{max-width:640px;margin:34px auto 0;background:linear-gradient(170deg,#FFFDF9,#F9E9E2);border:1px solid var(--gold);border-radius:26px;padding:26px 22px 30px;box-shadow:0 24px 44px -24px rgba(46,38,34,.35);position:relative}
+  .slot-top{display:flex;justify-content:center;gap:7px;margin-bottom:18px}
+  .slot-top i{width:9px;height:9px;border-radius:50%;background:var(--gold);opacity:.55}
+  .slot-top i:nth-child(2){background:var(--rose);opacity:.8}
+  .reels{display:flex;gap:10px;justify-content:center}
+  .reel{width:96px;text-align:center;cursor:pointer}
+  .reel-window{height:128px;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:16px;position:relative;box-shadow:inset 0 10px 14px -10px rgba(46,38,34,.25), inset 0 -10px 14px -10px rgba(46,38,34,.25)}
+  .reel-strip{transition-property:transform;transition-timing-function:cubic-bezier(.12,.65,.08,1)}
+  .reel-cell{height:128px;display:flex;align-items:center;justify-content:center}
+  .nail{width:58px;height:88px;border-radius:50% 50% 50% 50%/58% 58% 42% 42%;box-shadow:inset 0 -8px 12px rgba(0,0,0,.18), inset 0 6px 8px rgba(255,255,255,.35);border:1px solid rgba(46,38,34,.12)}
+  .reel .hold-tag{margin-top:8px;font-size:10.5px;font-weight:600;letter-spacing:.18em;color:var(--soft);text-transform:uppercase}
+  .reel.locked .reel-window{outline:2px solid var(--gold);outline-offset:2px}
+  .reel.locked .hold-tag{color:var(--rose)}
+  .lever{position:absolute;right:-24px;top:64px;width:20px;height:120px;background:linear-gradient(90deg,#A8823F,var(--gold),#A8823F);border-radius:10px;cursor:pointer;transition:transform .3s;transform-origin:top center}
+  .lever::before{content:"";position:absolute;top:-26px;left:50%;transform:translateX(-50%);width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#E58CA0,var(--rose) 65%,var(--rose-dark));box-shadow:0 6px 12px rgba(46,38,34,.3)}
+  .lever.pulled{transform:rotate(24deg)}
+  .slot-actions{margin-top:22px;text-align:center}
+  .slot-result{margin-top:16px;color:var(--soft);font-size:14.5px;min-height:22px;text-align:center}
+  .slot-result b{color:var(--ink)}
+  @media (max-width:820px){ .lever{display:none} .reel{width:62px} .reel-window,.reel-cell{height:104px} .nail{width:42px;height:66px} }
   h2{font-family:'DM Serif Display',serif;font-size:clamp(30px,4vw,42px);text-align:center;margin:12px 0 8px}
   .sub{color:var(--soft);text-align:center;max-width:56ch;margin:0 auto}
 
@@ -188,6 +221,18 @@
   </div>
 </section>
 
+<section class="wrap reveal">
+  <div class="kicker" data-es="Laboratorio de tonos" data-en="Shade lab">Laboratorio de tonos</div>
+  <h2 data-es="Prueba un tono" data-en="Try a shade">Prueba un tono</h2>
+  <p class="sub" data-es="Toca un color y mira cómo se ve puesto. Sin compromiso, solo para enamorarte." data-en="Tap a color and see how it looks on. No commitment, just fall in love with it.">Toca un color y mira cómo se ve puesto. Sin compromiso, solo para enamorarte.</p>
+  <div class="lab-box">
+    <div class="lab-stage"><canvas id="labCanvas" width="800" height="800"></canvas></div>
+    <div class="lab-name" id="labName">Amarillo almendra</div>
+    <div class="swatches" id="swatches"></div>
+    <div style="margin-top:20px"><a class="btn" href="https://ig.me/m/silvisalon.studio" target="_blank" rel="noopener" data-es="Reservar este tono" data-en="Book this shade">Reservar este tono</a></div>
+  </div>
+</section>
+
 <section class="wrap reveal" id="servicios">
   <div class="kicker" data-es="Servicios" data-en="Services">Servicios</div>
   <h2 data-es="Servicios y precios" data-en="Services and prices">Servicios y precios</h2>
@@ -218,6 +263,20 @@
 <div class="wrap">
   <div class="banner-photo reveal"><div class="bp-text" data-es="“Unas uñas que se roban todas las miradas.”" data-en="“Nails that steal every glance.”">“Unas uñas que se roban todas las miradas.”</div></div>
 </div>
+
+<section class="wrap reveal">
+  <div class="kicker" data-es="¿Sin ideas?" data-en="Out of ideas?">¿Sin ideas?</div>
+  <h2 data-es="¿No sabes qué diseño? Gira." data-en="Can't pick a design? Spin.">¿No sabes qué diseño? Gira.</h2>
+  <p class="sub" data-es="Gira la máquina y descubre tu set. Toca un dedo para quedártelo y vuelve a girar los demás." data-en="Spin the machine and discover your set. Tap a finger to keep it and re-spin the rest.">Gira la máquina y descubre tu set. Toca un dedo para quedártelo y vuelve a girar los demás.</p>
+  <div class="slot-machine" id="slotMachine">
+    <div class="slot-top"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="lever" id="lever" title="Spin"></div>
+    <div class="reels" id="reels"></div>
+    <div class="slot-actions"><button class="btn" id="spinBtn" data-es="Girar" data-en="Spin">Girar</button></div>
+    <div class="slot-result" id="slotResult"></div>
+    <div class="slot-actions" id="slotBook" style="display:none;margin-top:6px"><a class="btn ghost" href="https://ig.me/m/silvisalon.studio" target="_blank" rel="noopener" data-es="Reservar este set" data-en="Book this set">Reservar este set</a></div>
+  </div>
+</section>
 
 <section class="wrap reveal">
   <div class="kicker" data-es="Reservas" data-en="Booking">Reservas</div>
@@ -252,6 +311,155 @@
   }
   const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); }),{threshold:.12});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  let LANG = 'es';
+  const _setLang = setLang;
+  setLang = function(l){ LANG = l; _setLang(l); if (window.__rerender) window.__rerender(); };
+
+  /* ---------- Shade lab ---------- */
+  const SHADES = [
+    { es:'Amarillo almendra', en:'Almond yellow', img:'img/t-yellow.jpg', dot:'linear-gradient(160deg,#F6D365,#E9B949)' },
+    { es:'Rojo clásico', en:'Classic red', img:'img/t-red.jpg', dot:'linear-gradient(160deg,#C1272D,#8E1B25)' },
+    { es:'Verde oliva', en:'Olive green', img:'img/t-olive.jpg', dot:'linear-gradient(160deg,#7A8450,#5B6636)' },
+    { es:'Caramelo otoño', en:'Fall caramel', img:'img/t-fall.jpg', dot:'linear-gradient(160deg,#C97B3D,#A85F27)' }
+  ];
+  const labName = document.getElementById('labName');
+  const swWrap = document.getElementById('swatches');
+  let curShade = 0;
+  SHADES.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.className = 'swatch' + (i === 0 ? ' on' : '');
+    b.innerHTML = '<span class="dot" style="background:' + s.dot + '"></span><small>' + s[LANG] + '</small>';
+    b.onclick = () => pickShade(i);
+    swWrap.appendChild(b);
+  });
+  function shadeName(i){ return SHADES[i][LANG]; }
+  function markSwatches(){ [...swWrap.children].forEach((b, i) => { b.classList.toggle('on', i === curShade); b.querySelector('small').textContent = shadeName(i); }); }
+
+  const canvas = document.getElementById('labCanvas');
+  let gl = null, prog = null, uni = {}, textures = [], blend = null;
+  try {
+    gl = canvas.getContext('webgl', { antialias: true });
+    if (gl) {
+      const VS = 'attribute vec2 p; varying vec2 vUv; void main(){ vUv = vec2(p.x*0.5+0.5, 0.5-p.y*0.5); gl_Position = vec4(p,0.0,1.0); }';
+      const FS = 'precision highp float; varying vec2 vUv; uniform sampler2D t0; uniform sampler2D t1; uniform float prog;' +
+        'void main(){ float w = sin(prog*3.14159); float d = vUv.x + sin(vUv.y*10.0)*0.05*w;' +
+        ' float m = 1.0 - smoothstep(prog*1.3-0.15, prog*1.3+0.15, d);' +
+        ' vec4 a = texture2D(t0, vUv); vec4 b = texture2D(t1, vUv); gl_FragColor = mix(a, b, m); }';
+      function sh(type, src){ const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
+      prog = gl.createProgram();
+      gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS));
+      gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+      gl.linkProgram(prog); gl.useProgram(prog);
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(prog, 'p');
+      gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      uni = { t0: gl.getUniformLocation(prog, 't0'), t1: gl.getUniformLocation(prog, 't1'), prog: gl.getUniformLocation(prog, 'prog') };
+      textures = SHADES.map(s => {
+        const t = gl.createTexture();
+        const image = new Image();
+        image.onload = () => { gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); drawLab(0, curShade, curShade); };
+        image.src = s.img;
+        return t;
+      });
+    }
+  } catch (e) { gl = null; }
+  function drawLab(p, from, to){
+    if (!gl) return;
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, textures[from]); gl.uniform1i(uni.t0, 0);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, textures[to]); gl.uniform1i(uni.t1, 1);
+    gl.uniform1f(uni.prog, p);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+  if (!gl) {
+    canvas.style.display = 'none';
+    const img = document.createElement('img');
+    img.className = 'fallback'; img.src = SHADES[0].img; img.alt = 'Tono';
+    canvas.parentNode.appendChild(img);
+    window.__labFallback = img;
+  }
+  function pickShade(i){
+    if (i === curShade) return;
+    const from = curShade; curShade = i;
+    labName.textContent = shadeName(i); markSwatches();
+    if (!gl) { const img = window.__labFallback; img.style.opacity = 0; setTimeout(() => { img.src = SHADES[i].img; img.style.opacity = 1; }, 160); img.style.transition = 'opacity .32s'; return; }
+    if (blend) cancelAnimationFrame(blend);
+    const t0 = performance.now();
+    const step = now => { const p = Math.min(1, (now - t0) / 900); drawLab(p, from, i); if (p < 1) blend = requestAnimationFrame(step); };
+    blend = requestAnimationFrame(step);
+  }
+
+  /* ---------- Slot machine ---------- */
+  const DESIGNS = [
+    { es:'Rojo clásico', en:'Classic red', bg:'linear-gradient(160deg,#C1272D,#8E1B25)' },
+    { es:'Amarillo almendra', en:'Almond yellow', bg:'linear-gradient(160deg,#F6D365,#E9B949)' },
+    { es:'Caramelo', en:'Caramel', bg:'linear-gradient(160deg,#C97B3D,#A85F27)' },
+    { es:'Verde oliva', en:'Olive', bg:'linear-gradient(160deg,#7A8450,#5B6636)' },
+    { es:'Rosa suave', en:'Soft pink', bg:'linear-gradient(160deg,#F2C4CE,#E39CAD)' },
+    { es:'Francés', en:'French', bg:'linear-gradient(180deg,#F3D9CF 0 58%,#FFFDF9 58% 100%)' },
+    { es:'Cat eye', en:'Cat eye', bg:'linear-gradient(115deg,#5A2A35 18%,#C98A96 42%,#3E1F27 62%,#8A4B58 100%)' },
+    { es:'Dorado', en:'Gold glitter', bg:'radial-gradient(circle at 30% 28%,#FFE9A8 2.5px,rgba(255,233,168,0) 4px) 0 0/16px 16px, linear-gradient(160deg,#D9B96A,#B08D3E)' }
+  ];
+  const reelsEl = document.getElementById('reels');
+  const slotResult = document.getElementById('slotResult');
+  const slotBook = document.getElementById('slotBook');
+  const REPS = 3, N = DESIGNS.length;
+  const reels = [];
+  for (let r = 0; r < 5; r++) {
+    const reel = document.createElement('div');
+    reel.className = 'reel';
+    const win = document.createElement('div'); win.className = 'reel-window';
+    const strip = document.createElement('div'); strip.className = 'reel-strip';
+    for (let k = 0; k < REPS * N; k++) {
+      const cell = document.createElement('div'); cell.className = 'reel-cell';
+      const nail = document.createElement('div'); nail.className = 'nail'; nail.style.background = DESIGNS[k % N].bg;
+      cell.appendChild(nail); strip.appendChild(cell);
+    }
+    win.appendChild(strip); reel.appendChild(win);
+    const tag = document.createElement('div'); tag.className = 'hold-tag'; reel.appendChild(tag);
+    reel.onclick = () => { state.locked = !state.locked; reel.classList.toggle('locked', state.locked); renderTags(); };
+    reelsEl.appendChild(reel);
+    const state = { idx: r % N, locked: false, strip, reel };
+    reels.push(state);
+  }
+  function cellH(){ return reels[0].reel.querySelector('.reel-window').clientHeight; }
+  function setStrip(st, pos, animate, dur){
+    st.strip.style.transitionDuration = animate ? dur + 's' : '0s';
+    st.strip.style.transform = 'translateY(' + (-pos * cellH()) + 'px)';
+  }
+  function renderTags(){
+    reels.forEach(st => { st.reel.querySelector('.hold-tag').textContent = st.locked ? (LANG === 'es' ? '✦ Fijo' : '✦ Held') : (LANG === 'es' ? 'Toca para fijar' : 'Tap to hold'); });
+  }
+  function renderResult(){
+    const names = reels.map(st => DESIGNS[st.idx][LANG]).join(' · ');
+    slotResult.innerHTML = '<b>' + (LANG === 'es' ? 'Tu set: ' : 'Your set: ') + '</b>' + names;
+  }
+  function layoutReels(){ reels.forEach(st => setStrip(st, N + st.idx, false, 0)); }
+  let spinning = false;
+  function spin(){
+    if (spinning) return;
+    spinning = true; slotBook.style.display = 'none';
+    const lever = document.getElementById('lever');
+    lever.classList.add('pulled'); setTimeout(() => lever.classList.remove('pulled'), 380);
+    let maxDur = 0;
+    reels.forEach((st, r) => {
+      if (st.locked) return;
+      const target = Math.floor(Math.random() * N);
+      const dur = 1.15 + r * 0.24 + Math.random() * 0.15;
+      maxDur = Math.max(maxDur, dur);
+      setStrip(st, 2 * N + target, true, dur);
+      st.idx = target;
+      setTimeout(() => setStrip(st, N + target, false, 0), dur * 1000 + 40);
+    });
+    setTimeout(() => { spinning = false; renderResult(); slotBook.style.display = 'block'; }, maxDur * 1000 + 120);
+  }
+  document.getElementById('spinBtn').onclick = spin;
+  document.getElementById('lever').onclick = spin;
+  window.__rerender = function(){ markSwatches(); labName.textContent = shadeName(curShade); renderTags(); if (slotBook.style.display === 'block') renderResult(); };
+  renderTags(); layoutReels();
+  window.addEventListener('resize', layoutReels);
 </script>
 </body>
 </html>
